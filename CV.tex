@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[10.5pt]{article}
 
 \setlength{\parindent}{0pt}
 \usepackage{xltxtra}
@@ -38,22 +38,22 @@
     a4paper,
     left=1.2cm,
     right=1.2cm,
-    top=1.5cm,
-    bottom=1cm,
+    top=1.1cm,
+    bottom=1.0cm,
     nohead
 ]{geometry}
 
-\renewcommand{\baselinestretch}{1.3} 
+\renewcommand{\baselinestretch}{1.22} 
 \usepackage{titlesec}
 \setlist{noitemsep}
-\setlist[itemize]{topsep=0.25em, leftmargin=*}
-\setlist[enumerate]{topsep=0.25em, leftmargin=*}
+\setlist[itemize]{topsep=0.2em, leftmargin=*}
+\setlist[enumerate]{topsep=0.2em, leftmargin=*}
 
 \newlength{\interProjectSpacing}
-\setlength{\interProjectSpacing}{0.7em}
+\setlength{\interProjectSpacing}{0.55em}
 \newcommand{\projectsep}{\vspace{\interProjectSpacing}}
 \newlength{\intraProjectTitleSep}
-\setlength{\intraProjectTitleSep}{0.3em}
+\setlength{\intraProjectTitleSep}{0.25em}
 \newcommand{\titlebreak}{\\[\intraProjectTitleSep]}
 \newlength{\intraProjectListTopSep}
 \setlength{\intraProjectListTopSep}{0.1em}
@@ -63,67 +63,71 @@
 {}{0em}
 {}
 [{\color{CVBlue}\titlerule}]
-\titlespacing*{\section}{0cm}{*1.2}{*1.0}
+\titlespacing*{\section}{0cm}{*0.9}{*0.7}
 
 \begin{document}
 \pagenumbering{gobble}
 
-\centerline{\LARGE\bfseries{徐焱}} 
-
-\centerline{\normalsize{\faPhone\ +49 01626043616 \quad \faEnvelopeO\ \href{mailto:1398970260@qq.com}{1398970260@qq.com}}} 
+\centerline{\LARGE\bfseries{徐焱}}
+\vspace{0.25em}
+\centerline{\normalsize{\faPhone\ 155-2775-6150 / +49 1626043616 \quad \faEnvelopeO\ \href{mailto:1398970260@qq.com}{1398970260@qq.com}}}
+\vspace{0.15em}
+\centerline{\small\textbf{求职意向：}嵌入式软件工程师实习生（MCU / RTOS / 通信协议方向） \quad|\quad \textbf{可实习时间：}2027年3月起（3--6个月）}
 
 \section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faGraduationCap}\ 教育背景}    
-\textbf{德国弗莱堡大学 (University of Freiburg)} \hfill 2025.10 -- 至今\\[0.3em]
-嵌入式系统工程 (ESE) \quad 硕士研究生
+\textbf{德国弗莱堡大学 (Albert-Ludwigs-Universität Freiburg)} \hfill 2025.10 -- 至今（预计 2027.10 毕业）\\[0.2em]
+嵌入式系统工程 (Embedded Systems Engineering) \quad 工学硕士
 \begin{itemize}
-    \item 核心课程：微系统技术与工艺(MST)、计算机体系结构、机器学习、嵌入式系统导论
+    \item \textbf{核心课程：} 嵌入式系统导论、数字信号处理、机器学习与人工智能基础、高能效电力电子、算法与数据结构
 \end{itemize}
-\textbf{武汉轻工大学} \hfill 2020.09 -- 2024.06\\[0.3em]
-通信工程 \quad 本科
+\vspace{0.2em}
+\textbf{武汉轻工大学} \hfill 2020.09 -- 2024.06\\[0.2em]
+通信工程 \quad 工学学士
 \begin{itemize}
-    \item 核心课程：嵌入式系统设计、微机原理、信号与系统、数字信号处理
+    \item \textbf{核心课程：} 嵌入式系统设计、微机原理与单片机应用、信号与系统、计算机网络与通信协议
+\end{itemize}
+
+\section{\makebox[\widthof{\faUsers}][c]{\color{CVBlue}\faUsers}\ 项目与实践经历}
+
+\textbf{一、【课程实践】基于 FreeRTOS 与 Modbus-RTU 的多传感器通信节点} \hfill 2026.05 -- 2026.08 \titlebreak
+项目描述：面向工业控制与智能终端多外设并发采集场景，基于 ARM Cortex-M 平台搭建高实时性边缘采集与协议通信节点。
+\begin{itemize}[topsep=\intraProjectListTopSep]
+    \item \textbf{多任务实时调度：} 基于 \textbf{FreeRTOS} 设计抢占式多任务架构，利用\textbf{消息队列（Queue）、互斥量（Mutex）与二值信号量}解耦传感器数据采集、协议帧解析与指令响应任务，关键控制指令响应延迟低于 2ms。
+    \item \textbf{总线与通信协议：} 实现 \textbf{Modbus-RTU（UART/RS485）} 从机通信协议栈，编写状态机完成寄存器读写解析与 \textbf{CRC16} 校验；结合 \textbf{DMA + 串口空闲中断与环形缓冲区（RingBuffer）} 处理不定长数据帧，持续压力测试零丢包。
+    \item \textbf{工程构建与仿真：} 脱离传统 IDE 依赖，使用 \textbf{CMake 与 ARM-GCC} 搭建命令行交叉编译链，在仿真环境下结合 GDB 断点调试排查任务栈溢出及临界区资源竞争问题。
+\end{itemize}
+
+\projectsep
+
+\textbf{二、【课程实践】基于 STM32 与自定义串口协议的 Bootloader 固件升级系统} \hfill 2026.02 -- 2026.04 \titlebreak
+项目描述：针对嵌入式设备远程固件迭代与升级可靠性需求，设计支持分包传输、完整性校验与异常保护的片上引导程序（IAP）。
+\begin{itemize}[topsep=\intraProjectListTopSep]
+    \item \textbf{Flash 分区与跳转：} 合理规划内部 Flash 地址空间（Bootloader 区 / App 应用程序区 / 参数标志区）；固件校验通过后，规范执行关闭全局中断、反初始化外设、重设主堆栈指针（MSP）及重定向中断向量表（\texttt{SCB->VTOR}）并安全跳转至主程序。
+    \item \textbf{可靠传输与防砖机制：} 基于 \textbf{UART} 设计轻量级自定义帧协议（帧头 + 包序号 + 128B 载荷 + CRC16 校验），配合上位机脚本实现分包下发、ACK 应答及超时重传；引入独立看门狗（IWDG）与状态标志位，防止升级意外断电导致设备变砖。
+\end{itemize}
+
+\projectsep
+
+\textbf{三、【生产实习】基于 STM32 的高精度生理信号采集与数字滤波单元} \hfill 2023.03 -- 2023.06 \titlebreak
+项目描述：基于 STM32 独立开发高精度信号采集与处理装置，实现传感器数据的同步采集、数字滤波及上位机实时传输。
+\begin{itemize}[topsep=\intraProjectListTopSep]
+    \item \textbf{底层外设与时序：} 独立配置\textbf{定时器触发 ADC 同步采样与 DMA 循环传输}（采样率 250Hz），结合示波器完成前端模拟滤波电路与单片机外设的软硬件联调。
+    \item \textbf{数字信号处理：} 针对复杂电磁环境下的工频干扰与基线漂移，在 MCU 端部署 \textbf{50Hz 数字陷波器与 IIR 滤波器} 进行实时波形平滑处理，有效提升信噪比。
+    \item \textbf{上位机通信调试：} 设计精简二进制串口通信协议，以 115200 波特率将实时滤波波形与状态帧上传至上位机进行可视化监控。
 \end{itemize}
 
 \section{\makebox[\widthof{\faCogs}][c]{\color{CVBlue}\faCogs}\ 专业技能}
 \begin{itemize}
-    \item \textbf{模拟/混合信号：} 熟悉模拟电路原理，掌握 \textbf{Multisim} 仿真；了解 \textbf{Cadence Virtuoso} 与 \textbf{Hspice/Spectre} 仿真环境。
-    \item \textbf{嵌入式开发：} 精通 C/C++，熟悉 ARM Cortex-M 架构及 STM32 硬件底层驱动开发。
-    \item \textbf{测试与调试：} 熟练操作示波器、万用表及信号发生器等调试设备，具备深厚的软硬件联调经验。
-    \item \textbf{系统环境：} 熟悉 Linux 环境，具备 Git 版本控制、Shell 脚本编写及 Python 推理优化能力。
-\end{itemize}
-
-\section{\makebox[\widthof{\faUsers}][c]{\color{CVBlue}\faUsers}\ 项目经历}
-
-\textbf{一、高精度生理信号模拟前端(AFE)采集系统研发} \hfill \titlebreak
-项目描述：基于 STM32 开发高精度信号采集装置，负责模拟前端电路设计与系统集成。
-\begin{itemize}[topsep=\intraProjectListTopSep]
-    \item \textbf{模拟前端开发：} 设计多级运算放大器调理电路，实现微伏级生理信号的精密放大与预处理。
-    \item \textbf{信号链路仿真：} 利用 \textbf{Multisim} 进行频域分析，通过滤波器设计有效抑制工频干扰并优化信噪比。
-    \item \textbf{系统联调：} 负责 ADC 采样与 DMA 传输配置，解决复杂电磁环境下的信号漂移问题，满足信号处理规范。
-\end{itemize}
-
-\projectsep
-
-\textbf{二、边缘计算与深度学习驱动的实时目标识别系统} \hfill \titlebreak
-项目描述：在树莓派边缘平台上部署 YOLOv8 轻量化模型，优化低算力硬件下的性能瓶颈。
-\begin{itemize}[topsep=\intraProjectListTopSep]
-    \item \textbf{AI模型部署：} 负责模型的裁剪与量化处理，通过算子优化提升推理速度至 10-15 FPS。
-    \item \textbf{硬件性能优化：} 设计边缘网关数据预处理脚本，滤除冗余噪声数据，显著提升了系统的能效比与实时响应效率。
-\end{itemize}
-
-\projectsep
-
-\textbf{三、基于SDN的车载确定性网络(TSN)流量调度系统} \hfill \titlebreak
-项目描述：针对车载以太网场景，开展物理层信号分析与流量调度研究。
-\begin{itemize}[topsep=\intraProjectListTopSep]
-    \item \textbf{物理层电气分析：} 负责车载通信接口调试，使用\textbf{示波器}监测电气信号完整性，保障传输稳定性。
-    \item \textbf{性能评估：} 评估丢包与延迟的电气成因，通过路径切换策略优化流量调度，提升网络吞吐量 20\%。
+    \item \textbf{语言与工程工具：} 精通 \textbf{C 语言}（指针、内存管理、状态机及模块化驱动封装），熟悉 \textbf{C++11/14}；熟练使用 \textbf{CMake、Makefile、GDB、Git} 及 Linux Shell 脚本；具备无障碍阅读英文芯片手册（Datasheet）的能力。
+    \item \textbf{MCU 与实时系统：} 深入理解 \textbf{ARM Cortex-M} 内核架构（NVIC 中断、DMA、时钟树、Flash 编程与低功耗模式）；熟练掌握 \textbf{FreeRTOS} 任务调度、同步通信机制（队列/信号量/互斥量）与堆内存管理。
+    \item \textbf{通信总线与协议：} 熟练掌握 \textbf{UART / I2C / SPI / CAN / RS485} 硬件总线驱动与时序分析；熟悉 \textbf{Modbus-RTU} 及自定义二进制通信协议设计与校验算法。
+    \item \textbf{硬件测试与调试：} 熟练操作示波器、逻辑分析仪、万用表及电烙铁等工具，具备扎实的硬件原理图阅读与软硬件联调能力。
 \end{itemize}
 
 \section{\makebox[\widthof{\faList}][c]{\color{CVBlue}\faList}\ 获奖情况 \& 其他}
 \begin{itemize}
-    \item 中国高校计算机大赛-网络技术挑战赛，省部级二等奖 / 三等奖
-    \item \textbf{语言能力：} Native Mandarin, C1 English, A1 German (GRE 329, TOEFL 95)
+    \item \textbf{竞赛与荣誉：} 中国高校计算机大赛-网络技术挑战赛省部级二等奖（2022.12）、省部级三等奖（2022.05）；校级二等奖学金
+    \item \textbf{语言能力：} 中文（母语）、英语（C1 流利，TOEFL 95 / GRE 329）、德语（A1/A2 基础）
 \end{itemize}
 
 \end{document}
